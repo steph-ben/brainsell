@@ -4,69 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu de la semaine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calme, pratique, un carnet de cuisine qu'on coche du pouce.
-   IDEA: l'ardoise du marchand — écrite à la craie, stand par stand, jour par jour.
-   PICTURE: le menu et les listes eux-mêmes ; barres de progression qui se remplissent.
-   COLOUR and TYPE: vert ardoise + craie, accent tomate ; Patrick Hand pour les titres, Inter pour le texte.
-   LAYOUT: une colonne, liens de section en haut, menu en tableau puis courses puis préparation. */
-:root{color-scheme:light dark;
---bg:light-dark(#f4f1ea,#15201b);--card:light-dark(#ffffff,#1d2b24);--ink:light-dark(#1c2621,#eef2ee);
---muted:light-dark(#5f6b64,#a6b3ab);--line:light-dark(#e3ddd0,#2c3d34);--slate:light-dark(#234236,#2f5646);
---chalk:#f4f1ea;--accent:#d9482b;--ok:light-dark(#2f7a4f,#6fcf97);--link:light-dark(#1f6b4a,#8fdcb3)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#1f2328,#e6edf3);--muted:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#3d444d);--soft:light-dark(#f6f8fa,#151b23);--link:light-dark(#0969da,#4493f8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--slate);color:var(--chalk);padding:22px max(5vw,16px) 16px}
-.wrap{max-width:860px;margin:0 auto}
-h1{font:400 clamp(32px,6vw,46px)/1.05 "Patrick Hand",cursive;margin:0 0 4px;text-wrap:balance}
-.sub{margin:0;opacity:.85;font-size:15px}
-nav{position:sticky;top:0;z-index:2;background:var(--slate);border-top:1px solid rgba(255,255,255,.12)}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
-nav a{flex:none;color:var(--chalk);text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px}
-nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14);outline:none}
-main{padding:8px max(5vw,16px) 48px}
-h2.part{font:400 34px/1.1 "Patrick Hand",cursive;margin:30px 0 4px}
-.legend{color:var(--muted);font-size:14px;margin:0 0 10px}
-.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
-.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .3s}
-.count{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
-button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line)}
-td{vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}
-tbody tr:first-child td{border-top:0}
-td.when{white-space:nowrap;width:1%}td.when b{display:block;font:400 22px/1 "Patrick Hand",cursive}td.when span{color:var(--muted);font-size:14px}
-td.dish a{color:var(--link);font-weight:500;text-underline-offset:3px}
-td.dish em{display:block;color:var(--muted);font-size:14px}
-td.dish .src{font-size:13px;color:var(--muted);font-style:normal}
-td.ing ul{margin:0;padding:0;list-style:none;font-size:15px}
-td.ing li{padding:1px 0}
-h3{font:400 25px/1.1 "Patrick Hand",cursive;margin:0;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line)}
-h3 small{font:500 13px Inter,sans-serif;color:var(--muted)}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding-top:24px}
+h1{font-size:2em;font-weight:600;line-height:1.25;margin:0 0 4px;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.sub{margin:8px 0 0;color:var(--muted)}
+nav .wrap{display:flex;gap:16px;flex-wrap:wrap;padding-top:8px}
+nav a,a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+main{padding-bottom:48px}
+h2.part{font-size:1.5em;font-weight:600;line-height:1.25;margin:28px 0 12px;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+h2.part small{font-weight:400}
+.legend{margin:0 0 12px}
+.bar{display:none}
+.count{display:flex;gap:16px;color:var(--muted);font-size:15px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+button{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.card{margin-top:12px}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 13px;vertical-align:top;text-align:left}
+th{font-weight:600}
+tbody tr:nth-child(2n){background:var(--soft)}
+td.when b{font-weight:600}td.when span{margin-left:4px}
+td.dish em{display:block;color:var(--muted)}td.dish .src{color:var(--muted);font-size:14px}
+td.ing ul{margin:0;padding:0;list-style:none}
+h3{font-size:1.1em;font-weight:600;margin:20px 0 6px;display:flex;gap:10px;align-items:baseline}
+h3 small{font-weight:400;font-size:14px;color:var(--muted)}
 ul.check{list-style:none;margin:0;padding:0}
-ul.check li+li{border-top:1px solid var(--line)}
-label{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;min-height:52px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--muted);border-radius:7px;display:grid;place-content:center;cursor:pointer}
-input:checked{background:var(--ok);border-color:var(--ok)}
-input:checked::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
-.what{font-weight:500}.for{display:block;font-size:14px;color:var(--muted)}
-.meta{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+label{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer}
+input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--link);cursor:pointer}
+.what{}.for{color:var(--muted);font-style:italic;margin-left:4px}
+#prepa-list .for{display:block;font-style:normal;margin-left:0}
+.meta{display:block;font-size:14px;color:var(--muted)}
 li.done .what{text-decoration:line-through;color:var(--muted)}
 .hide-done li.done,.hide-done .card.all{display:none}
-.remind{background:var(--card);border:1px solid var(--line);border-left:0;border-radius:14px;padding:14px 16px;margin-top:12px;font-weight:500}
-.note{font-size:13px;color:var(--muted);margin-top:24px}
-@media(max-width:600px){
- thead{display:none}tbody tr{display:block;border-top:1px solid var(--line);padding:10px 0}tbody tr:first-child{border-top:0}
- td{display:block;border:0;padding:3px 14px}td.when{width:auto;white-space:normal}td.when b{display:inline;margin-right:6px}
-}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.remind{margin-top:4px}
+.note{font-size:14px;color:var(--muted);margin-top:28px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:600px){thead{display:none}table,tbody,tr,td{display:block}tr{border:1px solid var(--line);margin-bottom:8px}td{border:0}}
 </style>
 </head>
 <body>
@@ -74,9 +53,7 @@ li.done .what{text-decoration:line-through;color:var(--muted)}
   <h1>Menu de la semaine</h1>
   <p class="sub">30 nov. → 6 déc. · 3 personnes</p>
 </div></header>
-<nav aria-label="Sections"><div class="wrap">
-  <a href="#menu">Menu</a><a href="#courses">Courses</a><a href="#prepa">Préparation</a><a href="#rappels">Rappels</a>
-</div></nav>
+
 
 <main class="wrap">
   <h2 class="part" id="menu">Menu</h2>
@@ -95,15 +72,15 @@ li.done .what{text-decoration:line-through;color:var(--muted)}
   </div>
   <div id="courses-list"></div>
 
-  <h2 class="part" id="prepa">Préparation de ce soir <small style="font:500 15px Inter,sans-serif;color:var(--muted)">≈ 2 h</small></h2>
+  <h2 class="part" id="prepa">Préparation de ce soir <small>(≈ 2 h)</small></h2>
   <div class="bar" aria-hidden="true"><i id="fill-p"></i></div>
   <div class="count"><span id="count-p"></span><span id="left-p"></span></div>
   <div class="card"><ul class="check" id="prepa-list"></ul></div>
 
   <h2 class="part" id="rappels">Rappels</h2>
-  <div class="remind">📌 Jeudi soir : sortir la blanquette du congélateur et la mettre au frigo.</div>
+  <p class="remind">📌 Jeudi soir : sortir la blanquette du congélateur et la mettre au frigo.</p>
 
-  <p class="note">Les cases cochées sont gardées dans ce navigateur, sur cet appareil uniquement.</p>
+  <p class="note" id="sync">Les cases cochées sont gardées dans ce navigateur.</p>
 </main>
 
 <script>
@@ -189,7 +166,12 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s);el
   const old=JSON.parse(localStorage.getItem("courses-2026-11-30")||"{}");
   for(const k in old){const m=k.match(/^i(\d+)-(\d+)$/);if(m&&old[k]&&OLD[m[1]]&&OLD[m[1]][m[2]])st.c[OLD[m[1]][m[2]]]=true}
   st.hide=localStorage.getItem("courses-2026-11-30-hide")==="1"}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let ref=null,writing=false,again=false;
+const push=async()=>{if(!ref)return;if(writing){again=true;return}writing=true;
+ try{await ref.set({c:st.c,p:st.p,hide:st.hide})}catch(e){setSync("Synchronisation impossible : coches gardées seulement dans ce navigateur.")}
+ writing=false;if(again){again=false;push()}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}push()};
+const setSync=t=>{document.getElementById("sync").textContent=t};
 
 const mark={h:"✅ ",q:"❓ "};
 document.getElementById("menu-body").innerHTML=MENU.map(([d,r,prep,dishes,note,ing])=>
@@ -228,6 +210,21 @@ document.addEventListener("change",e=>{const i=e.target;if(i.matches("input[data
 document.getElementById("toggle").addEventListener("click",()=>{st.hide=!st.hide;save();render()});
 document.getElementById("reset-c").addEventListener("click",()=>{st.c={};save();render()});
 render();
+(async()=>{
+ let db=null;try{db=window.claude?await window.claude.use("db"):null}catch(e){}
+ if(!db){setSync("Les cases cochées sont gardées dans ce navigateur, sur cet appareil uniquement.");return}
+ const r=db.doc("etat/coches");let first=true;
+ const timer=setTimeout(()=>setSync("Synchronisation en attente…"),10000);
+ r.onSnapshot(snap=>{
+  if(!snap.metadata.fromCache)clearTimeout(timer);
+  if(snap.exists){const d=snap.data()||{};
+   st.c=Object.assign({},d.c||{});st.p=Object.assign({},d.p||{});st.hide=!!d.hide;
+   try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}render()}
+  if(first&&!snap.metadata.fromCache){first=false;ref=r;if(!snap.exists)push()}
+  else if(!ref&&!snap.metadata.fromCache)ref=r;
+  setSync("Coches synchronisées : elles sont gardées sur tous tes appareils, et Claude peut les lire.");
+ },e=>{clearTimeout(timer);setSync("Synchronisation impossible : coches gardées seulement dans ce navigateur.")});
+})();
 }
 </script>
 </body>
