@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu de la semaine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, pratique, un carnet de cuisine qu'on coche du pouce.
+   IDEA: l'ardoise du marchand — écrite à la craie, stand par stand, jour par jour.
+   PICTURE: le menu et les listes eux-mêmes ; barres de progression qui se remplissent.
+   COLOUR and TYPE: vert ardoise + craie, accent tomate ; Patrick Hand pour les titres, Inter pour le texte.
+   LAYOUT: une colonne, liens de section en haut, menu en tableau puis courses puis préparation. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ea,#15201b);--card:light-dark(#ffffff,#1d2b24);--ink:light-dark(#1c2621,#eef2ee);
+--muted:light-dark(#5f6b64,#a6b3ab);--line:light-dark(#e3ddd0,#2c3d34);--slate:light-dark(#234236,#2f5646);
+--chalk:#f4f1ea;--accent:#d9482b;--ok:light-dark(#2f7a4f,#6fcf97);--link:light-dark(#1f6b4a,#8fdcb3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--slate);color:var(--chalk);padding:22px max(5vw,16px) 16px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font:400 clamp(32px,6vw,46px)/1.05 "Patrick Hand",cursive;margin:0 0 4px;text-wrap:balance}
+.sub{margin:0;opacity:.85;font-size:15px}
+nav{position:sticky;top:0;z-index:2;background:var(--slate);border-top:1px solid rgba(255,255,255,.12)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav a{flex:none;color:var(--chalk);text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+main{padding:8px max(5vw,16px) 48px}
+h2.part{font:400 34px/1.1 "Patrick Hand",cursive;margin:30px 0 4px}
+.legend{color:var(--muted);font-size:14px;margin:0 0 10px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .3s}
+.count{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line)}
+td{vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+td.when{white-space:nowrap;width:1%}td.when b{display:block;font:400 22px/1 "Patrick Hand",cursive}td.when span{color:var(--muted);font-size:14px}
+td.dish a{color:var(--link);font-weight:500;text-underline-offset:3px}
+td.dish em{display:block;color:var(--muted);font-size:14px}
+td.dish .src{font-size:13px;color:var(--muted);font-style:normal}
+td.ing ul{margin:0;padding:0;list-style:none;font-size:15px}
+td.ing li{padding:1px 0}
+h3{font:400 25px/1.1 "Patrick Hand",cursive;margin:0;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line)}
+h3 small{font:500 13px Inter,sans-serif;color:var(--muted)}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li+li{border-top:1px solid var(--line)}
+label{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;min-height:52px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--muted);border-radius:7px;display:grid;place-content:center;cursor:pointer}
+input:checked{background:var(--ok);border-color:var(--ok)}
+input:checked::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.what{font-weight:500}.for{display:block;font-size:14px;color:var(--muted)}
+.meta{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+li.done .what{text-decoration:line-through;color:var(--muted)}
+.hide-done li.done,.hide-done .card.all{display:none}
+.remind{background:var(--card);border:1px solid var(--line);border-left:0;border-radius:14px;padding:14px 16px;margin-top:12px;font-weight:500}
+.note{font-size:13px;color:var(--muted);margin-top:24px}
+@media(max-width:600px){
+ thead{display:none}tbody tr{display:block;border-top:1px solid var(--line);padding:10px 0}tbody tr:first-child{border-top:0}
+ td{display:block;border:0;padding:3px 14px}td.when{width:auto;white-space:normal}td.when b{display:inline;margin-right:6px}
+}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Menu de la semaine</h1>
+  <p class="sub">30 nov. → 6 déc. · 3 personnes</p>
+</div></header>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#menu">Menu</a><a href="#courses">Courses</a><a href="#prepa">Préparation</a><a href="#rappels">Rappels</a>
+</div></nav>
+
+<main class="wrap">
+  <h2 class="part" id="menu">Menu</h2>
+  <p class="legend">🔪 à préparer aujourd'hui · ✅ tu l'as déjà · ❓ à vérifier dans tes placards</p>
+  <div class="card"><table>
+    <thead><tr><th>Quand</th><th>Plat</th><th>Ingrédients</th></tr></thead>
+    <tbody id="menu-body"></tbody>
+  </table></div>
+
+  <h2 class="part" id="courses">Courses</h2>
+  <div class="bar" aria-hidden="true"><i id="fill-c"></i></div>
+  <div class="count"><span id="count-c"></span><span id="left-c"></span></div>
+  <div class="tools">
+    <button id="toggle" type="button" aria-pressed="false">Masquer ce qui est acheté</button>
+    <button id="reset-c" type="button">Tout décocher</button>
+  </div>
+  <div id="courses-list"></div>
+
+  <h2 class="part" id="prepa">Préparation de ce soir <small style="font:500 15px Inter,sans-serif;color:var(--muted)">≈ 2 h</small></h2>
+  <div class="bar" aria-hidden="true"><i id="fill-p"></i></div>
+  <div class="count"><span id="count-p"></span><span id="left-p"></span></div>
+  <div class="card"><ul class="check" id="prepa-list"></ul></div>
+
+  <h2 class="part" id="rappels">Rappels</h2>
+  <div class="remind">📌 Jeudi soir : sortir la blanquette du congélateur et la mettre au frigo.</div>
+
+  <p class="note">Les cases cochées sont gardées dans ce navigateur, sur cet appareil uniquement.</p>
+</main>
+
+<script>
+{
+const M="https://www.marmiton.org/recettes/recherche.aspx?aqt=";
+const MENU=[
+ ["Lun","soir",true,[["Velouté butternut",M+"velout%C3%A9+butternut"],["croque-monsieur",M+"croque-monsieur"]],"velouté prêt dimanche",
+  [["½ butternut","h"],["1 pomme de terre","h"],["1 oignon","h"],["bouillon","q"],["crème"],["pain de mie"],["3 tranches de jambon"],["gruyère"],["beurre"]]],
+ ["Mar","midi",true,[["Quiche lorraine",M+"quiche+lorraine"],["salade"]],"la pâte brisée, faite dimanche",
+  [["farine + beurre (pâte)","q"],["200 g de lardons"],["3 œufs"],["20 cl de crème"],["10 cl de lait"],["gruyère"],["salade"],["vinaigrette","q"]]],
+ ["Mar","soir",true,[["Nouilles sautées poulet + pak choï",M+"nouilles+saut%C3%A9es+poulet+pak+choi"]],"légumes coupés + sauce, faits dimanche",
+  [["3 filets de poulet"],["2 pak choï","h"],["2 carottes","h"],["1 poivron","h"],["nouilles","q"],["sauce soja","q"],["miel","q"],["ail"],["huile","q"]]],
+ ["Mer","midi",true,[["Omelette + pommes de terre sautées",M+"omelette+pommes+de+terre"]],"pommes de terre précuites dimanche",
+  [["6 œufs"],["4 pommes de terre","h"],["beurre"],["gruyère"]]],
+ ["Mer","soir",true,[["Soupe poireaux-pommes de terre","https://www.papillesetpupilles.fr/2008/12/soupe-poireaux-pommes-de-terre.html/","Papilles et Pupilles"],["tartines"]],"soupe prête dimanche, + les fanes",
+  [["3 poireaux","h"],["3 pommes de terre","h"],["1 oignon","h"],["fanes","h"],["bouillon","q"],["30 cl de lait"],["pain"],["fromage"]]],
+ ["Jeu","soir",false,[["Pâtes jambon-poivron à la crème",M+"p%C3%A2tes+jambon+poivron+cr%C3%A8me"]],"",
+  [["250 g de pâtes","q"],["3 tranches de jambon"],["1 poivron","h"],["1 oignon"],["crème"],["gruyère"]]],
+ ["Ven","soir",false,[["Blanquette de veau facile","http://www.marmiton.org/recettes/recette_blanquette-de-veau-facile_19219.aspx"],["riz"]],"",
+  [["veau (sortir jeudi soir)","h"],["4 carottes"],["1 oignon"],["300 g de champignons"],["bouquet garni"],["bouillon","q"],["20 cl de crème"],["1 jaune d'œuf"],["citron"],["beurre"],["farine","q"],["riz","q"]]],
+ ["Sam","midi",false,[["Restes de blanquette"]],"",[["restes","h"]]],
+ ["Sam","soir",false,[["Poêlée pommes de terre, chou et lardons","https://www.papillesetpupilles.fr/2015/04/poelee-de-pommes-de-terre-sautees-et-chou-vert.html/","Papilles et Pupilles"],["saucisses"]],"",
+  [["5 saucisses"],["¼ de chou en lanières","h"],["200 g de lardons"],["1 oignon"],["500 g de pommes de terre"],["beurre"]]],
+ ["Dim","",false,[["Crêpes",M+"p%C3%A2te+%C3%A0+cr%C3%AApes"],["ou restes"]],"",
+  [["farine","q"],["3 œufs"],["lait"],["sucre","q"],["beurre"]]],
+ ["Goûters","",true,[["Banana bread",M+"banana+bread"],["fruits"]],"",
+  [["2 bananes noires","h"],["2 œufs"],["beurre"],["farine","q"],["sucre","q"],["levure","q"],["raisins","h"],["kiwis","h"],["pommes ou poires"],["clémentines"],["bananes"]]]
+];
+const COURSES=[
+ ["🥩 Boucher",[
+  ["3 filets de poulet","nouilles mar. soir"],
+  ["400 g de lardons, 2 paquets","quiche mar. midi, poêlée sam. soir"],
+  ["6 tranches de jambon","croques lun., pâtes jeu."],
+  ["5 saucisses","poêlée sam. soir"]]],
+ ["🥕 Légumes",[
+  ["1,5 kg de pommes de terre","poêlée sam. soir + réserve"],
+  ["1 kg d'oignons","pâtes jeu., blanquette ven., poêlée sam."],
+  ["500 g de carottes","blanquette ven."],
+  ["1 tête d'ail","sauce des nouilles, blanquette"],
+  ["300 g de champignons de Paris","blanquette ven."],
+  ["1 salade","quiche mar. midi"],
+  ["1 citron","blanquette ven."],
+  ["1 bouquet garni","blanquette ven."]]],
+ ["🍎 Fruits",[
+  ["1,5 kg de pommes ou poires","goûters"],
+  ["1,5 kg de clémentines","goûters"],
+  ["1 régime de bananes","goûters"]]],
+ ["🥚 Œufs",[
+  ["18 œufs","banana bread, quiche, omelette, blanquette, crêpes"]]],
+ ["🥖 Boulangerie",[
+  ["1 pain","tartines mer. soir"]]],
+ ["🏪 Supermarché",[
+  ["3 pots de crème de 20 cl","velouté, quiche, pâtes, blanquette"],
+  ["500 g de beurre","banana bread, pâte brisée, croques, blanquette, poêlée, crêpes"],
+  ["1,5 L de lait","quiche, soupe, crêpes"],
+  ["300 g de gruyère râpé","croques, quiche, omelette, pâtes"],
+  ["1 fromage","tartines mer. soir"],
+  ["1 pain de mie","croques lun."]]],
+ ["🏪 Supermarché, si tu n'en as pas",[
+  ["Bouillon cubes","velouté, soupe, blanquette"],
+  ["Pâtes, nouilles, riz","pâtes jeu., nouilles mar., blanquette"],
+  ["Sauce soja, miel","sauce des nouilles"]]]
+];
+const PREPA=[
+ ["Banana bread","Four à 180 °C, il cuit pendant que tu fais le reste","50 min","4–5 jours"],
+ ["Velouté butternut","Butternut + 1 pomme de terre + 1 oignon couverts d'eau + bouillon, puis mixer","25 min","3 jours"],
+ ["Soupe poireaux-fanes","3 poireaux + 3 pommes de terre + 1 oignon dans le bouillon (20 min), puis les fanes lavées (5 min), mixer. Le lait s'ajoute mercredi au réchauffage","30 min","3 jours"],
+ ["Pommes de terre pour mercredi","4 pommes de terre à l'eau avec la peau","20 min","3 jours"],
+ ["Pâte brisée","250 g de farine + 125 g de beurre + un peu d'eau, en boule, filmée","10 min","2–3 jours"],
+ ["Pak choï + carottes","Couper fin, mettre en boîte avec un essuie-tout","10 min","2–3 jours"],
+ ["Sauce des nouilles","3 c. à soupe de soja + 1 c. à soupe de miel + 1 gousse d'ail râpée, dans un bocal","2 min","1 semaine"]
+];
+const OLD=[["3 filets de poulet","400 g de lardons, 2 paquets","6 tranches de jambon","5 saucisses"],
+ ["1,5 kg de pommes de terre","1 kg d'oignons","500 g de carottes","1 tête d'ail","300 g de champignons de Paris","1 salade","1 citron","1 bouquet garni"],
+ ["1,5 kg de pommes ou poires","1,5 kg de clémentines","1 régime de bananes"],
+ ["18 œufs","3 pots de crème de 20 cl","500 g de beurre","1,5 L de lait","300 g de gruyère râpé","1 fromage"],
+ ["1 pain de mie","1 pain"],["Bouillon cubes","Pâtes, nouilles, riz","Sauce soja, miel"]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="menu-2026-11-30";
+let st={c:{},p:{},hide:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s);else{
+  const old=JSON.parse(localStorage.getItem("courses-2026-11-30")||"{}");
+  for(const k in old){const m=k.match(/^i(\d+)-(\d+)$/);if(m&&old[k]&&OLD[m[1]]&&OLD[m[1]][m[2]])st.c[OLD[m[1]][m[2]]]=true}
+  st.hide=localStorage.getItem("courses-2026-11-30-hide")==="1"}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+const mark={h:"✅ ",q:"❓ "};
+document.getElementById("menu-body").innerHTML=MENU.map(([d,r,prep,dishes,note,ing])=>
+ `<tr><td class="when"><b>${esc(d)}</b><span>${esc(r)}</span></td>`+
+ `<td class="dish">${prep?"🔪 ":""}`+dishes.map(([n,u,src])=>u?`<a href="${esc(u)}">${esc(n)}</a>${src?` <span class="src">(${esc(src)})</span>`:""}`:esc(n)).join(" + ")+
+ (note?`<em>${esc(note)}</em>`:"")+`</td>`+
+ `<td class="ing"><ul>`+ing.map(([t,f])=>`<li>• ${f?mark[f]:""}${esc(t)}</li>`).join("")+`</ul></td></tr>`).join("");
+
+const cl=document.getElementById("courses-list");
+cl.innerHTML=COURSES.map(([stand,items],si)=>
+ `<div class="card" data-s="${si}"><h3>${esc(stand)} <small data-c="${si}"></small></h3><ul class="check">`+
+ items.map(([w,f],ii)=>`<li data-k="${esc(w)}"><label><input type="checkbox" data-g="c" data-k="${esc(w)}"><span><span class="what">${esc(w)}</span><span class="for">(${esc(f)})</span></span></label></li>`).join("")+
+ `</ul></div>`).join("");
+
+document.getElementById("prepa-list").innerHTML=PREPA.map(([w,how,t,keep],i)=>
+ `<li data-k="${i}"><label><input type="checkbox" data-g="p" data-k="${i}"><span><span class="what">${i+1}. ${esc(w)}</span><span class="for">${esc(how)}</span><span class="meta">${esc(t)} · se garde ${esc(keep)}</span></span></label></li>`).join("");
+
+const prog=(g,total,done,txt)=>{
+ document.getElementById("fill-"+g).style.width=(total?done/total*100:0)+"%";
+ document.getElementById("count-"+g).textContent=`${done} / ${total} ${txt}`;
+ document.getElementById("left-"+g).textContent=total-done?`encore ${total-done}`:"c'est bon !";
+};
+const render=()=>{
+ let t=0,d=0;
+ COURSES.forEach(([,items],si)=>{let n=0;
+  items.forEach(([w])=>{t++;if(st.c[w]){d++;n++}});
+  cl.querySelector(`[data-c="${si}"]`).textContent=`${n} / ${items.length}`;
+  cl.querySelector(`.card[data-s="${si}"]`).classList.toggle("all",n===items.length)});
+ document.querySelectorAll("input[data-g]").forEach(i=>{const on=!!st[i.dataset.g][i.dataset.k];i.checked=on;i.closest("li").classList.toggle("done",on)});
+ prog("c",t,d,"achetés");
+ const pd=PREPA.filter((_,i)=>st.p[i]).length;prog("p",PREPA.length,pd,"faits");
+ cl.classList.toggle("hide-done",st.hide);
+ const b=document.getElementById("toggle");b.textContent=st.hide?"Tout afficher":"Masquer ce qui est acheté";b.setAttribute("aria-pressed",String(st.hide));
+};
+document.addEventListener("change",e=>{const i=e.target;if(i.matches("input[data-g]")){st[i.dataset.g][i.dataset.k]=i.checked;save();render()}});
+document.getElementById("toggle").addEventListener("click",()=>{st.hide=!st.hide;save();render()});
+document.getElementById("reset-c").addEventListener("click",()=>{st.c={};save();render()});
+render();
+}
+</script>
+</body>
+</html>
